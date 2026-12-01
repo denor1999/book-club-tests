@@ -12,7 +12,7 @@ public class TestData {
     public final String randomRegistrationPassword = faker.name().lastName();
     public final String wrongRegistrationUsername = faker.name().firstName() + "[]";
 
-    public final String bookTitle = faker.name().title();
+    public final String bookTitle = faker.name().title() + "_" + System.currentTimeMillis();
     public final String bookAuthor = faker.name().fullName();
     public final int publicationYear = faker.number().numberBetween(
             config.club.publicationYearMin(),
