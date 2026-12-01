@@ -13,6 +13,8 @@ import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import tests.TestBase;
 
+import java.util.List;
+
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -57,19 +59,28 @@ public class ClubsTests extends TestBase {
         ClubsListResponseModel response = api.clubs.getClubs();
 
         step("Check each club has required fields", () -> {
-            for (ClubResultsModel club : response.results()) {
-                assertThat(club.id()).isNotNull().isPositive();
-                assertThat(club.bookTitle()).isNotNull();
-                assertThat(club.bookAuthors()).isNotNull();
-                assertThat(club.publicationYear()).isNotNull();
-                assertThat(club.description()).isNotNull();
-                assertThat(club.telegramChatLink()).isNotNull();
-                assertThat(club.owner()).isNotNull().isPositive();
-                assertThat(club.members()).isNotNull();
-                assertThat(club.reviews()).isNotNull();
-                assertThat(club.created()).isNotNull();
-            }
+            List<String> invalidClubs = response.results().stream()
+                    .filter(club -> !hasAllRequiredFields(club))
+                    .map(club -> "id=" + club.id() + ", title=" + club.bookTitle())
+                    .toList();
+
+            assertThat(invalidClubs)
+                    .as("Clubs with missing or invalid required fields")
+                    .isEmpty();
         });
+    }
+
+    private boolean hasAllRequiredFields(ClubResultsModel club) {
+        return club.id() != null && club.id() > 0
+                && club.bookTitle() != null
+                && club.bookAuthors() != null
+                && club.publicationYear() != null
+                && club.description() != null
+                && club.telegramChatLink() != null
+                && club.owner() != null && club.owner() > 0
+                && club.members() != null
+                && club.reviews() != null
+                && club.created() != null;
     }
 
     @Test
