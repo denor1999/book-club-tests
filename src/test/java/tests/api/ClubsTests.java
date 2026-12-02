@@ -165,7 +165,16 @@ public class ClubsTests extends TestBase {
     @DisplayName("Check delete club attempt when user unauthorized")
     @Description("Deleting a club without authorization returns \"Authentication credentials were not provided.\"")
     public void unauthorizedDeleteClubTest() {
-        DeleteClubWithErrorResponseModel deleteResponse = api.clubs.unauthorizedDeleteClub(testData.randomBookClubId);
+        LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
+
+        SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
+
+        ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
+                testData.publicationYear, testData.description, testData.telegramChatLink);
+
+        ClubUpsertResponseModel postResponse = api.clubs.successfulPostClub(requestData, loginResponse.access());
+
+        DeleteClubWithErrorResponseModel deleteResponse = api.clubs.unauthorizedDeleteClub(postResponse.id());
 
         step("Check error message", () ->
                 assertThat(deleteResponse.detail()).isEqualTo("Authentication credentials were not provided."));
