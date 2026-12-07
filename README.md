@@ -11,7 +11,8 @@
 - <a href="#-Запуск-из-терминала">Запуск из терминала</a>
 - <a href="#-Allure-отчёт">Allure отчёт</a>
 - <a href="#-Интеграция-с-Allure-TestOps">Интеграция с TestOps</a>
-- <a href="-Интеграция-с-Jira">Интеграция с Jira</a>
+- <a href="#-Интеграция-с-Jira">Интеграция с Jira</a>
+- <a href="#-Отчёт-в-Telegram">Отчёт в Telegram</a>
 - <a href="#-Видео-примеры-прохождения-UI-тестов">Видео примеры прохождения UI тестов</a>
 
 ---
@@ -131,8 +132,6 @@ remote_url=$Remote_URL
 - Страница с тестами
 <p>
 <img title="Allure Behaviors" src="images/screenshots/allure-tests1.png">
-</p>
-<p>
 <img title="Allure Behaviors" src="images/screenshots/allure-tests2.png">
 </p>
 
@@ -160,16 +159,21 @@ remote_url=$Remote_URL
 <p>
 <img title="Jira test suites" src="images/screenshots/jira-test-suites.png">
 </p>
+
+---
+
+## 💬 Отчёт в Telegram
+
+<p>
+<img title="Telegram report" src="images/screenshots/telegram-report.png">
+</p>
+
 ---
 
 ## 🎦 Видео примеры прохождения UI тестов
 > К каждому UI тесту в отчете прилагается видео
 <p>
 <img title="TestOps Dashboard" src="images/gif/ReviewTest.gif">
-</p>
-<p>
 <img title="TestOps Dashboard" src="images/gif/AuthorizationTest.gif">
-</p>
-<p>
 <img title="TestOps Dashboard" src="images/gif/RegistrationTest.gif">
 </p>
