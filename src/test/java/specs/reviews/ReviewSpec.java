@@ -27,7 +27,7 @@ public class ReviewSpec {
     public static ResponseSpecification unauthorizedReviewsSpec = new ResponseSpecBuilder()
             .log(ALL)
             .expectStatusCode(401)
-            .expectBody(matchesJsonSchemaInClasspath("schemas/reviews/unauthorized_post_review_json_schema.json"))
+            .expectBody(matchesJsonSchemaInClasspath("schemas/reviews/unauthorized_request_review_json_schema.json"))
             .build();
 
     public static ResponseSpecification wrongTokenReviewsPostSpec = new ResponseSpecBuilder()
@@ -45,7 +45,7 @@ public class ReviewSpec {
     public static ResponseSpecification wrongAssessmentValueReviewSpec = new ResponseSpecBuilder()
             .log(ALL)
             .expectStatusCode(400)
-            .expectBody(matchesJsonSchemaInClasspath("schemas/reviews/wron_assessment_value_review_json_schema.json"))
+            .expectBody(matchesJsonSchemaInClasspath("schemas/reviews/wrong_assessment_value_review_json_schema.json"))
             .build();
 
     public static ResponseSpecification forbiddenReviewSpec = new ResponseSpecBuilder()
@@ -62,15 +62,18 @@ public class ReviewSpec {
     public static ResponseSpecification unauthorizedDeleteReviewSpec = new ResponseSpecBuilder()
             .log(ALL)
             .expectStatusCode(401)
+            .expectBody(matchesJsonSchemaInClasspath("schemas/reviews/unauthorized_request_review_json_schema.json"))
             .build();
 
     public static ResponseSpecification notFoundDeleteReviewSpec = new ResponseSpecBuilder()
             .log(ALL)
             .expectStatusCode(404)
+            .expectBody(matchesJsonSchemaInClasspath("schemas/reviews/unauthorized_request_review_json_schema.json"))
             .build();
 
     public static ResponseSpecification forbiddenDeleteReviewSpec = new ResponseSpecBuilder()
             .log(ALL)
             .expectStatusCode(403)
+            .expectBody(matchesJsonSchemaInClasspath("schemas/reviews/unauthorized_request_review_json_schema.json"))
             .build();
 }

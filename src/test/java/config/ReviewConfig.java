@@ -21,9 +21,6 @@ public interface ReviewConfig extends Config {
     @Key("review.foreignId")
     Integer foreignId();
 
-    @Key("review.ownDeleteId")
-    Integer ownDeleteId();
-
     @Key("review.foreignDeleteId")
     Integer foreignDeleteId();
 
@@ -33,9 +30,6 @@ public interface ReviewConfig extends Config {
     @Key("review.ui.filter")
     String filter();
 
-    @Key("review.ui.clubName")
-    String clubName();
-
     @Key("review.ui.assessment")
     String assessment();
 
@@ -44,6 +38,9 @@ public interface ReviewConfig extends Config {
 
     @Key("review.error.unauthorized")
     String unauthorizedError();
+
+    @Key("review.error.notFound")
+    String notFoundError();
 
     @Key("review.error.invalidToken")
     String invalidTokenError();

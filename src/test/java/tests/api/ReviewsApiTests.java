@@ -317,7 +317,9 @@ public class ReviewsApiTests extends TestBase {
     @DisplayName("[API] Unauthorized user attempt for delete club review")
     @Description("Deleting a review without authorization returns 401.")
     public void unauthorizedDeleteReviewTest() {
-        api.review.unauthorizedDeleteReview(config.review.missingId());
+        UnauthorizedReviewModel response = api.review.unauthorizedDeleteReview(config.review.missingId());
+
+        assertThat(response.detail()).isEqualTo(config.review.unauthorizedError());
     }
 
     @Test
@@ -330,7 +332,9 @@ public class ReviewsApiTests extends TestBase {
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
-        api.review.notFoundDeleteReview(config.review.missingId(), loginResponse.access());
+        UnauthorizedReviewModel response = api.review.notFoundDeleteReview(config.review.missingId(), loginResponse.access());
+
+        assertThat(response.detail()).isEqualTo(config.review.notFoundError());
     }
 
     @Test
@@ -343,6 +347,8 @@ public class ReviewsApiTests extends TestBase {
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
-        api.review.forbiddenDeleteReview(config.review.foreignDeleteId(), loginResponse.access());
+        UnauthorizedReviewModel response = api.review.forbiddenDeleteReview(config.review.foreignDeleteId(), loginResponse.access());
+
+        assertThat(response.detail()).isEqualTo(config.review.forbiddenError());
     }
 }

@@ -188,45 +188,53 @@ public class ReviewsApiClient {
     }
 
     @Step("Send delete review request and check status (204)")
-    public void successfulDeleteReview(Integer id, String accessToken) {
-        given()
+    public DeleteEmptyResponseModel successfulDeleteReview(Integer id, String accessToken) {
+        return given()
                 .spec(reviewRequestSpec)
                 .header("Authorization", "Bearer " + accessToken)
                 .when()
                 .delete("clubs/reviews/" + id + "/")
                 .then()
-                .spec(successfulDeleteReviewSpec);
+                .spec(successfulDeleteReviewSpec)
+                .extract()
+                .as(DeleteEmptyResponseModel.class);
     }
 
     @Step("Send delete review request without authorization and check status (401)")
-    public void unauthorizedDeleteReview(Integer id) {
-        given()
+    public UnauthorizedReviewModel unauthorizedDeleteReview(Integer id) {
+        return given()
                 .spec(reviewRequestSpec)
                 .when()
                 .delete("clubs/reviews/" + id + "/")
                 .then()
-                .spec(unauthorizedDeleteReviewSpec);
+                .spec(unauthorizedDeleteReviewSpec)
+                .extract()
+                .as(UnauthorizedReviewModel.class);
     }
 
     @Step("Send delete missing review request and check status (404)")
-    public void notFoundDeleteReview(Integer id, String accessToken) {
-        given()
+    public UnauthorizedReviewModel notFoundDeleteReview(Integer id, String accessToken) {
+        return given()
                 .spec(reviewRequestSpec)
                 .header("Authorization", "Bearer " + accessToken)
                 .when()
                 .delete("clubs/reviews/" + id + "/")
                 .then()
-                .spec(notFoundDeleteReviewSpec);
+                .spec(notFoundDeleteReviewSpec)
+                .extract()
+                .as(UnauthorizedReviewModel.class);
     }
 
     @Step("Send delete someone else's review request and check status (403)")
-    public void forbiddenDeleteReview(Integer id, String accessToken) {
-        given()
+    public UnauthorizedReviewModel forbiddenDeleteReview(Integer id, String accessToken) {
+        return given()
                 .spec(reviewRequestSpec)
                 .header("Authorization", "Bearer " + accessToken)
                 .when()
                 .delete("clubs/reviews/" + id + "/")
                 .then()
-                .spec(forbiddenDeleteReviewSpec);
+                .spec(forbiddenDeleteReviewSpec)
+                .extract()
+                .as(UnauthorizedReviewModel.class);
     }
 }
