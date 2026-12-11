@@ -188,16 +188,14 @@ public class ReviewsApiClient {
     }
 
     @Step("Send delete review request and check status (204)")
-    public DeleteEmptyResponseModel successfulDeleteReview(Integer id, String accessToken) {
-        return given()
+    public void successfulDeleteReview(Integer id, String accessToken) {
+        given()
                 .spec(reviewRequestSpec)
                 .header("Authorization", "Bearer " + accessToken)
                 .when()
                 .delete("clubs/reviews/" + id + "/")
                 .then()
-                .spec(successfulDeleteReviewSpec)
-                .extract()
-                .as(DeleteEmptyResponseModel.class);
+                .spec(successfulDeleteReviewSpec);
     }
 
     @Step("Send delete review request without authorization and check status (401)")
