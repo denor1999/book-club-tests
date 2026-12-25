@@ -49,8 +49,6 @@ public class TestBase {
         Configuration.baseUrl = "https://book-club.qa.guru";
         RestAssured.baseURI = "https://book-club.qa.guru";
 
-        String selenoidLogin = System.getProperty("selenoidLogin");
-        String selenoidPassword = System.getProperty("selenoidPassword");
         String selenoidUrl = System.getProperty("selenoidUrl");
 
         DesiredCapabilities capabilities = new DesiredCapabilities();
@@ -69,12 +67,18 @@ public class TestBase {
             capabilities.setCapability(EdgeOptions.CAPABILITY, edgeOptions);
         }
 
-        capabilities.setCapability("selenoid:options", Map.<String, Object>of(
-                "enableVNC", true,
-                "enableVideo", true
-        ));
+        if (selenoidUrl != null && !selenoidUrl.isEmpty()) {
+            String selenoidLogin = System.getProperty("selenoidLogin");
+            String selenoidPassword = System.getProperty("selenoidPassword");
+
+            capabilities.setCapability("selenoid:options", Map.<String, Object>of(
+                    "enableVNC", true,
+                    "enableVideo", true
+            ));
+            Configuration.remote = String.format("https://%s:%s@%s", selenoidLogin, selenoidPassword, selenoidUrl);
+        }
+
         Configuration.browserCapabilities = capabilities;
-        Configuration.remote = String.format("https://%s:%s@%s", selenoidLogin, selenoidPassword, selenoidUrl);
     }
 
     @AfterEach
