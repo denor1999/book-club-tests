@@ -18,7 +18,7 @@ public class TestData {
             config.club.publicationYearMin(),
             config.club.publicationYearMax()
     );
-    public final String description = faker.name().nameWithMiddle();
+    public final String randomDescription = faker.name().nameWithMiddle();
     public final String telegramChatLink = config.club.telegramChatLinkPrefix() + faker.name().firstName();
 
     public final Integer randomWrongBookClubId = faker.number().numberBetween(
@@ -34,17 +34,17 @@ public class TestData {
             config.review.assessmentMin(),
             config.review.assessmentMax()
     );
-    public final Integer updatedAssessment = randomAssessment.equals(config.review.assessmentMax() - 1)
-            ? config.review.assessmentMin()
-            : randomAssessment + 1;
+
     public final Integer wrongRandomAssessment = faker.number().numberBetween(
             config.review.wrongAssessmentMin(),
             config.review.wrongAssessmentMax()
     );
+
     public final Integer readPages = faker.number().numberBetween(
             config.review.readPagesMin(),
             config.review.readPagesMax()
     );
+
     public final Integer updatedReadPages = readPages + 1;
     public final String updatedDescription = faker.name().nameWithMiddle() + "_" + System.currentTimeMillis();
 }

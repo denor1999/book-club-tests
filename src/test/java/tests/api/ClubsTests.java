@@ -94,7 +94,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         ClubUpsertResponseModel response = api.clubs.successfulPostClub(requestData, loginResponse.access());
 
@@ -102,7 +102,7 @@ public class ClubsTests extends TestBase {
             assertThat(response.bookTitle()).isEqualTo(testData.bookTitle);
             assertThat(response.bookAuthors()).isEqualTo(testData.bookAuthor);
             assertThat(response.publicationYear()).isEqualTo(testData.publicationYear);
-            assertThat(response.description()).isEqualTo(testData.description);
+            assertThat(response.description()).isEqualTo(testData.randomDescription);
             assertThat(response.telegramChatLink()).isEqualTo(testData.telegramChatLink);
         });
     }
@@ -118,7 +118,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, config.club.wrongTelegramChatLink());
+                testData.publicationYear, testData.randomDescription, config.club.wrongTelegramChatLink());
 
         WrongTelegramChatLinkResponseModel response = api.clubs.wrongTelegramChatLinkPostClub(requestData, loginResponse.access());
 
@@ -133,7 +133,7 @@ public class ClubsTests extends TestBase {
     @Description("Creating a club without authorization returns \"Authentication credentials were not provided.\"")
     public void unauthorizedPostClubsTest() {
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         UnauthorizedClubResponseModel response = api.clubs.unauthorizedPostClub(requestData);
 
@@ -152,7 +152,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         ClubUpsertResponseModel clubCreateResponse = api.clubs.successfulPostClub(requestData, loginResponse.access());
 
@@ -170,7 +170,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         ClubUpsertResponseModel postResponse = api.clubs.successfulPostClub(requestData, loginResponse.access());
 
@@ -207,7 +207,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         ClubUpsertResponseModel response = api.clubs.successfulPutClub(requestData, config.club.id(), loginResponse.access());
 
@@ -215,7 +215,7 @@ public class ClubsTests extends TestBase {
             assertThat(response.bookTitle()).isEqualTo(testData.bookTitle);
             assertThat(response.bookAuthors()).isEqualTo(testData.bookAuthor);
             assertThat(response.publicationYear()).isEqualTo(testData.publicationYear);
-            assertThat(response.description()).isEqualTo(testData.description);
+            assertThat(response.description()).isEqualTo(testData.randomDescription);
             assertThat(response.telegramChatLink()).isEqualTo(testData.telegramChatLink);
         });
     }
@@ -231,7 +231,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         EmptyBookTitleRequestModel requestData = new EmptyBookTitleRequestModel(testData.bookAuthor,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         EmptyBookTitleResponseModel response = api.clubs.emptyBookTitlePutClub(requestData, config.club.id(), loginResponse.access());
 
@@ -250,7 +250,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         EmptyBookAuthorRequestModel requestData = new EmptyBookAuthorRequestModel(testData.bookTitle,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         EmptyBookAuthorResponseModel response = api.clubs.emptyBookAuthorPutClub(requestData, config.club.id(), loginResponse.access());
 
@@ -269,7 +269,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         WrongPublicationYearRequestModel requestData = new WrongPublicationYearRequestModel(testData.bookTitle,
-                testData.bookAuthor, config.club.wrongPublicationYear(), testData.description, testData.telegramChatLink);
+                testData.bookAuthor, config.club.wrongPublicationYear(), testData.randomDescription, testData.telegramChatLink);
 
         WrongPublicationYearResponseModel response = api.clubs.wrongPublicationYearPutClub(requestData, config.club.id(), loginResponse.access());
 
@@ -288,7 +288,7 @@ public class ClubsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, config.club.wrongTelegramChatLink());
+                testData.publicationYear, testData.randomDescription, config.club.wrongTelegramChatLink());
 
         WrongTelegramChatLinkResponseModel response = api.clubs.wrongTelegramChatLinkPutClub(requestData, config.club.id(), loginResponse.access());
 
@@ -303,7 +303,7 @@ public class ClubsTests extends TestBase {
     @Description("A PUT without authorization returns 401 and \"Authentication credentials were not provided.\"")
     public void unauthorizedPutClubTest() {
         ClubUpsertRequestModel requestData = new ClubUpsertRequestModel(testData.bookTitle, testData.bookAuthor,
-                testData.publicationYear, testData.description, testData.telegramChatLink);
+                testData.publicationYear, testData.randomDescription, testData.telegramChatLink);
 
         UnauthorizedClubResponseModel unauthorizedPutResponse = api.clubs.unauthorizedPutClub(requestData, config.club.id());
 

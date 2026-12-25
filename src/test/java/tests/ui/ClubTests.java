@@ -31,7 +31,7 @@ public class ClubTests extends TestBase {
                 .setBookTitle(testData.bookTitle)
                 .setBookAuthors(testData.bookAuthor)
                 .setPublicationYear(testData.publicationYear)
-                .setDescription(testData.description)
+                .setDescription(testData.randomDescription)
                 .setTelegramChatLink(testData.telegramChatLink)
                 .submitForm();
 

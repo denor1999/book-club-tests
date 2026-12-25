@@ -41,9 +41,9 @@ public class ReviewsTests extends TestBase {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
         ClubUpsertRequestModel clubRequest = new ClubUpsertRequestModel(
                 testData.bookTitle + "_" + System.currentTimeMillis(), testData.bookAuthor, testData.publicationYear,
-                testData.description, testData.telegramChatLink);
+                testData.randomDescription, testData.telegramChatLink);
         ReviewRequestModel requestData = new ReviewRequestModel(null,
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
@@ -54,7 +54,7 @@ public class ReviewsTests extends TestBase {
         step("Check created review fields", () -> {
             assertThat(response.id()).isNotNull();
             assertThat(response.club()).isEqualTo(club.id());
-            assertThat(response.review()).isEqualTo(testData.description);
+            assertThat(response.review()).isEqualTo(testData.randomDescription);
             assertThat(response.assessment()).isEqualTo(testData.randomAssessment);
             assertThat(response.readPages()).isEqualTo(testData.readPages);
         });
@@ -67,7 +67,7 @@ public class ReviewsTests extends TestBase {
     @Description("Without authorization the server returns 401 and \"Authentication credentials were not provided.\"")
     public void unauthorizedPostReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(testData.randomBookClubId,
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         UnauthorizedReviewModel response = api.review.unauthorizedPostReview(requestData);
 
@@ -82,7 +82,7 @@ public class ReviewsTests extends TestBase {
     @Description("With an invalid token the server returns 401: detail is \"Given token not valid for any token type\" and code is \"token_not_valid\".")
     public void wrongTokenPostReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(testData.randomBookClubId,
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         WrongTokenPostReviewModel response = api.review.wrongAccessTokenPostReview(requestData, config.auth.wrongAccessToken());
 
@@ -101,17 +101,17 @@ public class ReviewsTests extends TestBase {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
         ClubUpsertRequestModel clubRequest = new ClubUpsertRequestModel(
                 testData.bookTitle + "_" + System.currentTimeMillis(), testData.bookAuthor, testData.publicationYear,
-                testData.description, testData.telegramChatLink);
+                testData.randomDescription, testData.telegramChatLink);
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertResponseModel club = api.clubs.successfulPostClub(clubRequest, loginResponse.access());
 
         ReviewRequestModel createReviewData = new ReviewRequestModel(club.id(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         ReviewRequestModel updateReviewData = new ReviewRequestModel(club.id(),
-                testData.updatedDescription, testData.updatedAssessment, testData.updatedReadPages);
+                testData.randomDescription, testData.randomAssessment, testData.updatedReadPages);
 
         ReviewResponseModel createdReview = api.review.successfulPostReview(createReviewData, loginResponse.access());
 
@@ -120,8 +120,8 @@ public class ReviewsTests extends TestBase {
         step("Check updated review fields", () -> {
             assertThat(response.id()).isEqualTo(createdReview.id());
             assertThat(response.club()).isEqualTo(club.id());
-            assertThat(response.review()).isEqualTo(testData.updatedDescription);
-            assertThat(response.assessment()).isEqualTo(testData.updatedAssessment);
+            assertThat(response.review()).isEqualTo(testData.randomDescription);
+            assertThat(response.assessment()).isEqualTo(testData.randomAssessment);
             assertThat(response.readPages()).isEqualTo(testData.updatedReadPages);
             assertThat(response.modified()).isNotNull();
         });
@@ -136,17 +136,17 @@ public class ReviewsTests extends TestBase {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
         ClubUpsertRequestModel clubRequest = new ClubUpsertRequestModel(
                 testData.bookTitle + "_" + System.currentTimeMillis(), testData.bookAuthor, testData.publicationYear,
-                testData.description, testData.telegramChatLink);
+                testData.randomDescription, testData.telegramChatLink);
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertResponseModel club = api.clubs.successfulPostClub(clubRequest, loginResponse.access());
 
         ReviewRequestModel createReviewData = new ReviewRequestModel(club.id(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         ReviewRequestModel updateReviewData = new ReviewRequestModel(club.id(),
-                testData.updatedDescription, testData.updatedAssessment, testData.updatedReadPages);
+                testData.randomDescription, testData.randomAssessment, testData.updatedReadPages);
 
         ReviewResponseModel createdReview = api.review.successfulPostReview(createReviewData, loginResponse.access());
 
@@ -155,8 +155,8 @@ public class ReviewsTests extends TestBase {
         step("Check updated review fields", () -> {
             assertThat(response.id()).isEqualTo(createdReview.id());
             assertThat(response.club()).isEqualTo(club.id());
-            assertThat(response.review()).isEqualTo(testData.updatedDescription);
-            assertThat(response.assessment()).isEqualTo(testData.updatedAssessment);
+            assertThat(response.review()).isEqualTo(testData.randomDescription);
+            assertThat(response.assessment()).isEqualTo(testData.randomAssessment);
             assertThat(response.readPages()).isEqualTo(testData.updatedReadPages);
             assertThat(response.modified()).isNotNull();
         });
@@ -171,17 +171,17 @@ public class ReviewsTests extends TestBase {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
         ClubUpsertRequestModel clubRequest = new ClubUpsertRequestModel(
                 testData.bookTitle + "_" + System.currentTimeMillis(), testData.bookAuthor, testData.publicationYear,
-                testData.description, testData.telegramChatLink);
+                testData.randomDescription, testData.telegramChatLink);
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertResponseModel club = api.clubs.successfulPostClub(clubRequest, loginResponse.access());
 
         ReviewRequestModel createReviewData = new ReviewRequestModel(club.id(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         ReviewRequestModel updateReviewData = new ReviewRequestModel(club.id(),
-                testData.updatedDescription, testData.wrongRandomAssessment, testData.updatedReadPages);
+                testData.randomDescription, testData.wrongRandomAssessment, testData.updatedReadPages);
 
         ReviewResponseModel createdReview = api.review.successfulPostReview(createReviewData, loginResponse.access());
 
@@ -200,17 +200,17 @@ public class ReviewsTests extends TestBase {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
         ClubUpsertRequestModel clubRequest = new ClubUpsertRequestModel(
                 testData.bookTitle + "_" + System.currentTimeMillis(), testData.bookAuthor, testData.publicationYear,
-                testData.description, testData.telegramChatLink);
+                testData.randomDescription, testData.telegramChatLink);
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertResponseModel club = api.clubs.successfulPostClub(clubRequest, loginResponse.access());
 
         ReviewRequestModel createReviewData = new ReviewRequestModel(club.id(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         ReviewRequestModel updateReviewData = new ReviewRequestModel(club.id(),
-                testData.updatedDescription, testData.wrongRandomAssessment, testData.updatedReadPages);
+                testData.randomDescription, testData.wrongRandomAssessment, testData.updatedReadPages);
 
         ReviewResponseModel createdReview = api.review.successfulPostReview(createReviewData, loginResponse.access());
 
@@ -227,7 +227,7 @@ public class ReviewsTests extends TestBase {
     @Description("A PUT without authorization returns 401 and \"Authentication credentials were not provided.\"")
     public void unauthorizedPutReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(config.review.clubId(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         UnauthorizedReviewModel response = api.review.unauthorizedPutReview(requestData, config.review.missingId());
 
@@ -242,7 +242,7 @@ public class ReviewsTests extends TestBase {
     @Description("A PATCH without authorization returns 401 and \"Authentication credentials were not provided.\"")
     public void unauthorizedPatchReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(config.review.clubId(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         UnauthorizedReviewModel response = api.review.unauthorizedPatchReview(requestData, config.review.missingId());
 
@@ -261,7 +261,7 @@ public class ReviewsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ReviewRequestModel requestData = new ReviewRequestModel(config.review.clubId(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         SomeoneElsePutReviewResponseModel response = api.review.forbiddenPutReview(requestData, loginResponse.access(), config.review.foreignId());
 
@@ -280,7 +280,7 @@ public class ReviewsTests extends TestBase {
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ReviewRequestModel requestData = new ReviewRequestModel(config.review.clubId(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         SomeoneElsePutReviewResponseModel response = api.review.forbiddenPatchReview(requestData, loginResponse.access(), config.review.foreignId());
 
@@ -297,14 +297,14 @@ public class ReviewsTests extends TestBase {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
         ClubUpsertRequestModel clubRequest = new ClubUpsertRequestModel(
                 testData.bookTitle + "_" + System.currentTimeMillis(), testData.bookAuthor, testData.publicationYear,
-                testData.description, testData.telegramChatLink);
+                testData.randomDescription, testData.telegramChatLink);
 
         SuccessfulLoginResponseModel loginResponse = api.auth.login(loginData);
 
         ClubUpsertResponseModel club = api.clubs.successfulPostClub(clubRequest, loginResponse.access());
 
         ReviewRequestModel requestData = new ReviewRequestModel(club.id(),
-                testData.description, testData.randomAssessment, testData.readPages);
+                testData.randomDescription, testData.randomAssessment, testData.readPages);
 
         ReviewResponseModel createdReview = api.review.successfulPostReview(requestData, loginResponse.access());
 
