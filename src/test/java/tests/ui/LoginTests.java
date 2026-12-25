@@ -15,7 +15,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[UI] Check successful authorization attempt")
+    @DisplayName("Check successful authorization attempt")
     @Description("After login with valid credentials, the profile link is visible in the header.")
     public void successfulLoginTests() {
         loginPage.openPage()
@@ -29,7 +29,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[UI] Check successful authorization attempt after registration")
+    @DisplayName("Check successful authorization attempt after registration")
     @Description("After registration and login with the new credentials, the profile link is visible in the header.")
     public void successfulLoginAfterRegistrationTests() {
         registrationPage.openPage()
@@ -49,7 +49,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check authorization attempt with wrong password")
+    @DisplayName("Check authorization attempt with wrong password")
     @Description("A wrong password shows the message \"Ты не пройдешь!\".")
     public void wrongCredentialsLoginTests() {
         loginPage.openPage()
@@ -63,7 +63,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check authorization attempt with empty username")
+    @DisplayName("Check authorization attempt with empty username")
     @Description("An empty username shows a validation error for the username field.")
     public void emptyUsernameLoginTest() {
         loginPage.openPage()
@@ -76,7 +76,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check authorization attempt with empty password")
+    @DisplayName("Check authorization attempt with empty password")
     @Description("An empty password shows a validation error for the password field.")
     public void emptyPasswordLoginTest() {
         loginPage.openPage()
@@ -89,7 +89,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check authorization attempt with empty username and password")
+    @DisplayName("Check authorization attempt with empty username and password")
     @Description("Empty username and password show a validation error for both fields.")
     public void emptyCredentialsLoginTest() {
         loginPage.openPage()

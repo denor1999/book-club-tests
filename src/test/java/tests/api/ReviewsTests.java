@@ -23,7 +23,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] get club reviews")
+    @DisplayName("Get club reviews")
     @Description("The server returns 200. The size of results matches count.")
     public void getReviewsTest() {
         ReviewsGetResponseModel response = api.review.getReviews(config.review.clubId());
@@ -35,7 +35,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[API] Successful send review")
+    @DisplayName("Successful send review")
     @Description("An authorized user creates a review for an existing club. The server returns 201, and id, club, text, assessment, and read pages match the submitted values.")
     public void successfulPostReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -63,7 +63,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Unauthorized user attempt for send review")
+    @DisplayName("Unauthorized user attempt for send review")
     @Description("Without authorization the server returns 401 and \"Authentication credentials were not provided.\"")
     public void unauthorizedPostReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(testData.randomBookClubId,
@@ -78,7 +78,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Attempt for send review with wrong access token")
+    @DisplayName("Attempt for send review with wrong access token")
     @Description("With an invalid token the server returns 401: detail is \"Given token not valid for any token type\" and code is \"token_not_valid\".")
     public void wrongTokenPostReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(testData.randomBookClubId,
@@ -95,7 +95,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Successful edit club review with PUT")
+    @DisplayName("Successful edit club review with PUT")
     @Description("An authorized PUT returns 200. Review text, assessment, and read pages match the submitted values, and modified is present.")
     public void successfulPutReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -130,7 +130,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Successful edit club review with PATCH")
+    @DisplayName("Successful edit club review with PATCH")
     @Description("An authorized PATCH returns 200. Review text, assessment, and read pages match the submitted values, and modified is present.")
     public void successfulPatchReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -165,7 +165,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Attempt for edit club review with wrong assessment with PUT")
+    @DisplayName("Attempt for edit club review with wrong assessment with PUT")
     @Description("A PUT with an assessment greater than 5 returns 400 and \"Ensure this value is less than or equal to 5.\"")
     public void wrongAssessmentValuePutReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -194,7 +194,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[API] Attempt for edit club review with wrong assessment with PATCH")
+    @DisplayName("Attempt for edit club review with wrong assessment with PATCH")
     @Description("A PATCH with an assessment greater than 5 returns 400 and \"Ensure this value is less than or equal to 5.\"")
     public void wrongAssessmentValuePatchReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -223,7 +223,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Unauthorized user attempt for edit club review with PUT")
+    @DisplayName("Unauthorized user attempt for edit club review with PUT")
     @Description("A PUT without authorization returns 401 and \"Authentication credentials were not provided.\"")
     public void unauthorizedPutReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(config.review.clubId(),
@@ -238,7 +238,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Unauthorized user attempt for edit club review with PATCH")
+    @DisplayName("Unauthorized user attempt for edit club review with PATCH")
     @Description("A PATCH without authorization returns 401 and \"Authentication credentials were not provided.\"")
     public void unauthorizedPatchReviewTest() {
         ReviewRequestModel requestData = new ReviewRequestModel(config.review.clubId(),
@@ -253,7 +253,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Attempt for change other club reviews with PUT")
+    @DisplayName("Attempt for change other club reviews with PUT")
     @Description("A PUT of someone else's review returns 403 and \"You do not have permission to perform this action.\"")
     public void someoneElsePutReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -272,7 +272,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Attempt for change other club reviews with PATCH")
+    @DisplayName("Attempt for change other club reviews with PATCH")
     @Description("A PATCH of someone else's review returns 403 and \"You do not have permission to perform this action.\"")
     public void someoneElsePatchReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -291,7 +291,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[API] Successful delete club review")
+    @DisplayName("Successful delete club review")
     @Description("Deleting one's own review while authorized returns 204.")
     public void successfulDeleteReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -314,7 +314,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Unauthorized user attempt for delete club review")
+    @DisplayName("Unauthorized user attempt for delete club review")
     @Description("Deleting a review without authorization returns 401.")
     public void unauthorizedDeleteReviewTest() {
         UnauthorizedReviewModel response = api.review.unauthorizedDeleteReview(config.review.missingId());
@@ -325,7 +325,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Not found club review for delete")
+    @DisplayName("Not found club review for delete")
     @Description("Deleting a missing review while authorized returns 404.")
     public void notFoundDeleteReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());

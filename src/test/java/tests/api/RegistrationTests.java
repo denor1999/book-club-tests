@@ -19,7 +19,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[API] Check successful registration response status")
+    @DisplayName("Check successful registration response status")
     @Description("The server returns 201. Username matches the submitted value, id is present, and firstName, lastName, and email are blank.")
     public void successfulRegistrationTests() {
         RegistrationBodyModel registrationData = new RegistrationBodyModel(testData.randomRegistrationUsername, testData.randomRegistrationPassword);
@@ -38,7 +38,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Check registration attempt when user exists")
+    @DisplayName("Check registration attempt when user exists")
     @Description("Re-registration returns 400, and the username field contains the existing-user error.")
     public void existingUserRegistrationTests() {
         RegistrationBodyModel registrationData = new RegistrationBodyModel(testData.randomRegistrationUsername, testData.randomRegistrationPassword);
@@ -59,7 +59,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Check registration attempt with wrong username")
+    @DisplayName("Check registration attempt with wrong username")
     @Description("The server returns 400 and a message that username may contain only letters, numbers, and @/./+/-/_ characters.")
     public void wrongUsernameRegistrationTest() {
         RegistrationBodyModel wrongUsernameRegistrationData = new RegistrationBodyModel(
@@ -76,7 +76,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Check registration attempt with empty username")
+    @DisplayName("Check registration attempt with empty username")
     @Description("The server returns 400, and the username field contains \"This field may not be blank.\"")
     public void emptyUsernameRegistrationTest() {
         RegistrationBodyModel emptyUsernameData = new RegistrationBodyModel(config.auth.emptyCredentials(), testData.randomRegistrationPassword);
@@ -92,7 +92,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Check registration attempt with empty password")
+    @DisplayName("Check registration attempt with empty password")
     @Description("The server returns 400, and the password field contains \"This field may not be blank.\"")
     public void emptyPasswordRegistrationTest() {
         RegistrationBodyModel emptyPasswordData = new RegistrationBodyModel(testData.randomRegistrationUsername, config.auth.emptyCredentials());
@@ -108,7 +108,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Check registration attempt with empty username and password")
+    @DisplayName("Check registration attempt with empty username and password")
     @Description("The server returns 400, and both username and password contain \"This field may not be blank.\"")
     public void emptyCredentialsRegistrationTest() {
         RegistrationBodyModel emptyUsernameAndPasswordData = new RegistrationBodyModel(config.auth.emptyCredentials(), config.auth.emptyCredentials());

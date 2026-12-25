@@ -22,7 +22,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[API] Check successful login response")
+    @DisplayName("Check successful login response")
     @Description("The server returns 200. Access and refresh tokens are not blank, start with the expected prefix, and differ from each other.")
     public void successfulLoginTests() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
@@ -41,7 +41,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[API] Check authorization attempt with wrong password")
+    @DisplayName("Check authorization attempt with wrong password")
     @Description("The server returns 401, and the detail field contains the wrong-credentials error.")
     public void wrongCredentialsLoginTests() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.wrongPassword());
@@ -57,7 +57,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Check authorization attempt with empty username")
+    @DisplayName("Check authorization attempt with empty username")
     @Description("The server returns 400, and the username field contains \"This field may not be blank.\"")
     public void emptyUsernameLoginTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.emptyCredentials(), testData.randomRegistrationPassword);
@@ -73,7 +73,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Check authorization attempt with empty password")
+    @DisplayName("Check authorization attempt with empty password")
     @Description("The server returns 400, and the password field contains \"This field may not be blank.\"")
     public void emptyPasswordLoginTest() {
         LoginBodyModel loginData = new LoginBodyModel(testData.randomRegistrationUsername, config.auth.emptyCredentials());
@@ -89,7 +89,7 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API] Check authorization attempt with empty username and password")
+    @DisplayName("Check authorization attempt with empty username and password")
     @Description("The server returns 400, and both username and password contain \"This field may not be blank.\"")
     public void emptyCredentialsLoginTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.emptyCredentials(), config.auth.emptyCredentials());

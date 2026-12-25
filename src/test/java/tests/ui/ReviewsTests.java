@@ -17,7 +17,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[API + UI] Successful send review for club")
+    @DisplayName("Successful send review for club")
     @Description("After submitting a review, it is displayed on the club page.")
     public void successfulSendReviewTest() {
         RegistrationBodyModel registrationData = new RegistrationBodyModel(testData.randomRegistrationUsername,

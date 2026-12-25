@@ -15,7 +15,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[UI] Check successful registration attempt")
+    @DisplayName("Check successful registration attempt")
     @Description("After successful registration with valid data, the profile link is visible in the header.")
     public void successfulFillingRegistrationFormTest() {
         registrationPage.openPage()
@@ -30,7 +30,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("[UI] Check registration attempt when user exists")
+    @DisplayName("Check registration attempt when user exists")
     @Description("Registering an existing user shows an error message.")
     public void existingUserFillingRegistrationFormTest() {
         registrationPage.openPage()
@@ -45,7 +45,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check registration attempt with wrong username")
+    @DisplayName("Check registration attempt with wrong username")
     @Description("Registering with an invalid username shows an error message.")
     public void wrongUsernameFillingRegistrationFormTest() {
         registrationPage.openPage()
@@ -60,7 +60,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check registration attempt with empty username")
+    @DisplayName("Check registration attempt with empty username")
     @Description("An empty username shows a validation error for the username field.")
     public void emptyUsernameFillingRegistrationFormTest() {
         registrationPage.openPage()
@@ -74,7 +74,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check registration attempt with empty password")
+    @DisplayName("Check registration attempt with empty password")
     @Description("An empty password shows a validation error for the password field.")
     public void emptyPasswordFillingRegistrationFormTest() {
         registrationPage.openPage()
@@ -87,7 +87,7 @@ public class RegistrationTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("[UI] Check registration attempt with empty username and password")
+    @DisplayName("Check registration attempt with empty username and password")
     @Description("Empty username and password show a validation error for both fields.")
     public void emptyCredentialsFillingRegistrationTest() {
         registrationPage.openPage()
