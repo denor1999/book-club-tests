@@ -1,6 +1,7 @@
 package tests.ui;
 
 import io.qameta.allure.*;
+import models.registration.RegistrationBodyModel;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -29,14 +30,13 @@ public class LoginTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("Check successful authorization attempt after registration")
+    @DisplayName("Check authorization attempt after successful registration")
     @Description("After registration and login with the new credentials, the profile link is visible in the header.")
     public void successfulLoginAfterRegistrationTests() {
-        registrationPage.openPage()
-                .setUsername(testData.randomRegistrationUsername)
-                .setPassword(testData.randomRegistrationPassword)
-                .confirmPassword(testData.randomRegistrationPassword)
-                .submitForm();
+        RegistrationBodyModel registrationData = new RegistrationBodyModel(testData.randomRegistrationUsername,
+                testData.randomRegistrationPassword);
+
+        api.users.register(registrationData);
 
         loginPage.openPage()
                 .setUsername(testData.randomRegistrationUsername)
