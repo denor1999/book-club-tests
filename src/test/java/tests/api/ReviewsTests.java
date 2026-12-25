@@ -18,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("Review tests")
 @Story("API")
 @Tags({@Tag("api"), @Tag("reviews")})
-public class ReviewsApiTests extends TestBase {
+public class ReviewsTests extends TestBase {
 
     @Test
     @Owner("denor1999")

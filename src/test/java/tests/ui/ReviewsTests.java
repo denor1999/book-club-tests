@@ -1,4 +1,4 @@
-package tests.uiapi;
+package tests.ui;
 
 import io.qameta.allure.*;
 import models.login.LoginBodyModel;
@@ -12,7 +12,7 @@ import tests.TestBase;
 @Feature("Review tests")
 @Story("UI and API")
 @Tags({@Tag("ui"), @Tag("api"), @Tag("reviews")})
-public class ReviewsUiApiTests extends TestBase {
+public class ReviewsTests extends TestBase {
 
     @Test
     @Owner("denor1999")

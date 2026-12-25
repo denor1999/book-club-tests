@@ -10,7 +10,7 @@ import tests.TestBase;
 @Feature("Registration tests")
 @Story("UI")
 @Tags({@Tag("ui"), @Tag("registration")})
-public class RegistrationUiTests extends TestBase {
+public class RegistrationTests extends TestBase {
 
     @Test
     @Owner("denor1999")

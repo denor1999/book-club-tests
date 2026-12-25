@@ -14,7 +14,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 @Feature("Registration tests")
 @Story("API")
 @Tags({@Tag("api"), @Tag("registration")})
-public class RegistrationApiTests extends TestBase {
+public class RegistrationTests extends TestBase {
 
     @Test
     @Owner("denor1999")

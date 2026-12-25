@@ -1,4 +1,4 @@
-package tests.uiapi;
+package tests.ui;
 
 import io.qameta.allure.*;
 import models.login.LoginBodyModel;
