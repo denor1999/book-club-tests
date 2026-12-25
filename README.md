@@ -114,11 +114,13 @@ gradle clean test
 > Удалённый запуск:
 ```shell
 clean test
-browser=$Browser
-browser_version=$Browser_Version
-browser_size=$Browser_Size
-headless=$Headless
-remote_url=$Remote_URL
+browser=$BROWSER
+browser_version=$BROWSER_VERSION
+browser_size=$BROWSER_SIZE
+headless=$HEADLESS
+selenoidLogin=$SELENOID_LOGIN
+selenoidPassword=$SELENOID_PASSWORD
+selenoidUrl=$SELENOID_URL
 ```
 
 ---
