@@ -340,7 +340,7 @@ public class ReviewsTests extends TestBase {
     @Test
     @Owner("denor1999")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("[API] Attempt for delete other club reviews")
+    @DisplayName("Attempt for delete other club reviews")
     @Description("Deleting someone else's review returns 403.")
     public void forbiddenDeleteReviewTest() {
         LoginBodyModel loginData = new LoginBodyModel(config.auth.username(), config.auth.password());
