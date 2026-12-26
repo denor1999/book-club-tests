@@ -46,5 +46,4 @@ public class TestData {
     );
 
     public final Integer updatedReadPages = readPages + 1;
-    public final String updatedDescription = faker.name().nameWithMiddle() + "_" + System.currentTimeMillis();
 }
